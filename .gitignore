@@ -1,0 +1,8 @@
+﻿node_modules
+dist
+.storybook-out
+storybook-static
+npm-cache
+npm-global
+.DS_Store
+.vscode/

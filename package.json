@@ -1,0 +1,10 @@
+﻿{
+  "name": "game-ui-lab",
+  "private": true,
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "postinstall": "npm --prefix ui install",
+    "start": "npm --prefix ui run storybook",
+    "build-storybook": "npm --prefix ui run build-storybook"
+  }
+}

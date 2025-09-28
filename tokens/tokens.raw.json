@@ -1,0 +1,10 @@
+﻿{
+  "color": {
+    "hud": {
+      "bg":     { "value": "#0E0E0E" },
+      "fg":     { "value": "#F1F1F1" },
+      "accent": { "value": "#FFDE18" }
+    }
+  },
+  "radius": { "hud": { "value": "12px" } }
+}
