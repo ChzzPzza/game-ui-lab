@@ -99,7 +99,7 @@
   text-align: center;
   leading-trim: both;
   text-edge: cap;
-  font-family: "Helvetica Neue LT Pro", -apple-system, Roboto, Helvetica, sans-serif;
+  font-family: "Helvetica Neue LT Pro Condensed", -apple-system, Roboto, Helvetica, sans-serif;
   font-size: 64px;
   font-style: normal;
   font-weight: 750;
@@ -110,7 +110,7 @@
 }
 
 .category-text span {
-  font-family: "Helvetica Neue LT Pro", -apple-system, Roboto, Helvetica, sans-serif;
+  font-family: "Helvetica Neue LT Pro Condensed", -apple-system, Roboto, Helvetica, sans-serif;
   font-weight: 400;
   font-size: 64px;
   color: var(--utility-White, #F1F1F1);
@@ -133,11 +133,68 @@
 }
 
 .shimmer-left {
-  top: -3px;
-  right: 20px;
+  top: -17px;
+  right: 96px;
 }
 
 .shimmer-right {
-  bottom: -3px;
-  left: 20px;
+  bottom: 11px;
+  left: 96px;
+}
+
+.shimmer-accent svg {
+  box-shadow: 0 0 16px 1px #ECDBA6;
+}
+
+/* Shimmer animation keyframes */
+@keyframes shimmer-glide-left {
+  0% {
+    transform: translateX(-60px);
+  }
+  100% {
+    transform: translateX(60px);
+  }
+}
+
+@keyframes shimmer-glide-right {
+  0% {
+    transform: translateX(60px);
+  }
+  100% {
+    transform: translateX(-60px);
+  }
+}
+
+@keyframes shimmer-fade {
+  0% {
+    opacity: 0;
+    filter: blur(3px) brightness(0.2);
+  }
+  40% {
+    opacity: 1;
+    filter: blur(0px) brightness(1.5);
+  }
+  100% {
+    opacity: 0;
+    filter: blur(3px) brightness(0.2);
+  }
+}
+
+/* Shimmer interaction states */
+.lower-thirds-container.shimmer-enabled .shimmer-accent {
+  display: block;
+}
+
+.lower-thirds-container.shimmer-enabled .shimmer-left {
+  animation: 
+    shimmer-glide-left 2.5s cubic-bezier(0.4, 0.0, 0.2, 1) infinite,
+    shimmer-fade 2.5s linear infinite;
+  animation-delay: 0s;
+}
+
+.lower-thirds-container.shimmer-enabled .shimmer-right {
+  animation: 
+    shimmer-glide-right 2.5s cubic-bezier(0.4, 0.0, 0.2, 1) infinite,
+    shimmer-fade 2.5s linear infinite;
+  animation-delay: 0s;
 }

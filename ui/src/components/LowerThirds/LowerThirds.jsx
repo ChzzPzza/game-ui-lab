@@ -1,9 +1,9 @@
 import React from 'react';
 import './LowerThirds.css';
 
-const LowerThirds = ({ categoryText = "Pet Peeve" }) => {
+const LowerThirds = ({ categoryText = "Pet Peeve", enableShimmer = false }) => {
   return (
-    <div className="lower-thirds-container">
+    <div className={`lower-thirds-container ${enableShimmer ? 'shimmer-enabled' : ''}`}>
       {/* Base lower thirds component */}
       <div className="lower-thirds">
         <div className="category-text-wrapper">

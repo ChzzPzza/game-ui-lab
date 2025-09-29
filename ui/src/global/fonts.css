@@ -1,0 +1,25 @@
+﻿/* Self-hosted Helvetica Neue LT Pro (WOFF) */
+
+@font-face{
+  font-family: "Helvetica Neue LT Pro";
+  src: url("/fonts/HelveticaNeueLTPro-Bd.woff") format("woff");
+  font-weight: 700;        /* Figma ~750 → closest is 700 (Bold) */
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face{
+  font-family: "Helvetica Neue LT Pro Condensed";
+  src: url("/fonts/HelveticaNeueLTPro-BdCn.woff") format("woff");
+  font-weight: 700;        /* Bold Condensed */
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Project-wide tokens + default */
+:root{
+  --font-sans: "Helvetica Neue LT Pro", "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+  --font-sans-condensed: "Helvetica Neue LT Pro Condensed", "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+}
+
+html, body, #storybook-root { font-family: var(--font-sans); }

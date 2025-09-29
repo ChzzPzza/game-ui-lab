@@ -19,6 +19,10 @@ const meta: Meta<typeof LowerThirds> = {
       control: 'text',
       description: 'The text to display in the lower thirds graphic',
     },
+    enableShimmer: {
+      control: 'boolean',
+      description: 'Enable the crawling shimmer animation effect',
+    },
   },
   decorators: [
     (Story) => (
@@ -61,5 +65,33 @@ export const ShortText: Story = {
 export const LongText: Story = {
   args: {
     categoryText: "MULTIPLAYER CHAMPION",
+  },
+};
+
+export const WithShimmer: Story = {
+  args: {
+    categoryText: "PET PEEVE",
+    enableShimmer: true,
+  },
+  parameters: {
+    docs: {
+      description: {
+        story: 'Lower thirds component with crawling shimmer animation effect along the border strokes.',
+      },
+    },
+  },
+};
+
+export const ShimmerInteraction: Story = {
+  args: {
+    categoryText: "ACHIEVEMENT UNLOCKED",
+    enableShimmer: true,
+  },
+  parameters: {
+    docs: {
+      description: {
+        story: 'Interactive shimmer effect showing two subtly crawling light shimmers along the golden border strokes. The left shimmer crawls from right to left, and the right shimmer crawls from left to right with a 1.5s delay.',
+      },
+    },
   },
 };

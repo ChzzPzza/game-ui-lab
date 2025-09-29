@@ -1,10 +1,19 @@
-﻿{
+{
   "name": "game-ui-lab",
   "private": true,
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "postinstall": "npm --prefix ui install",
     "start": "npm --prefix ui run storybook",
-    "build-storybook": "npm --prefix ui run build-storybook"
+    "build-storybook": "npm --prefix ui run build-storybook",
+    "tokens:build": "style-dictionary build -c tokens/sd.config.json",
+    "tokens:sync": "npm run tokens:build && copy .\\\\tokens\\\\build\\\\tokens.css .\\\\ui\\\\src\\\\tokens.css",
+    "chromatic": "npx chromatic --project-token=chpt_f1e17d73ff5a709"
+  },
+  "devDependencies": {
+    "@storybook/addon-designs": "^10.0.2",
+    "style-dictionary": "^4.4.0"
   }
 }
