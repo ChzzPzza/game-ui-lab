@@ -9,11 +9,12 @@
     "start": "npm --prefix ui run storybook",
     "build-storybook": "npm --prefix ui run build-storybook",
     "tokens:build": "style-dictionary build -c tokens/sd.config.json",
-    "tokens:sync": "npm run tokens:build && copy .\\\\tokens\\\\build\\\\tokens.css .\\\\ui\\\\src\\\\tokens.css",
+    "tokens:sync": "npm run tokens:build && shx cp tokens/build/tokens.css ui/src/tokens.css",
     "chromatic": "npx chromatic --project-token=chpt_f1e17d73ff5a709"
   },
   "devDependencies": {
     "@storybook/addon-designs": "^10.0.2",
+    "shx": "^0.4.0",
     "style-dictionary": "^4.4.0"
   }
 }

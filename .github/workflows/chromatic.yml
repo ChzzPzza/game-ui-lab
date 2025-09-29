@@ -1,0 +1,17 @@
+﻿name: Chromatic
+on:
+  push: { branches: [ main ] }
+  pull_request:
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: npm ci
+      - run: npm ci
+        working-directory: ui
+      - run: npx chromatic --project-token="$CHROMATIC_PROJECT_TOKEN" --storybook-base-dir=ui
+        env:
+          CHROMATIC_PROJECT_TOKEN: ${{ secrets.CHROMATIC_PROJECT_TOKEN }}
